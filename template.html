@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>System Status - {{TOTAL_SERVICES}} Services Monitoring</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <style>
+        .glow-green {
+            box-shadow: 0 0 12px 2px rgba(54, 179, 126, 0.7);
+        }
+        .glow-yellow {
+            box-shadow: 0 0 12px 2px rgba(255, 171, 0, 0.7);
+        }
+        .glow-red {
+            box-shadow: 0 0 12px 2px rgba(222, 53, 11, 0.7);
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0052cc",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#0f1723",
+                        "status-success": "#36B37E",
+                        "status-warning": "#FFAB00",
+                        "status-error": "#DE350B",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-gradient-to-b from-[#0C162D] to-[#101828] dark group/design-root overflow-x-hidden">
+    <div class="layout-container flex h-full grow flex-col">
+        <div class="px-4 sm:px-10 md:px-20 lg:px-40 flex flex-1 justify-center py-5">
+            <div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+                <main class="flex flex-col flex-1 mt-12 sm:mt-16">
+                    <h1 class="text-[#E4E7EC] tracking-tight text-[32px] sm:text-[40px] font-bold leading-tight px-4 text-center pb-3 pt-6" style="text-shadow: 0 0 16px rgba(54, 179, 126, 0.4);">
+                        {{GLOBAL_STATUS_TEXT}}
+                    </h1>
+                    <p class="text-[#9aa7bc] text-sm font-normal leading-normal pb-3 pt-1 px-4 text-center">
+                        Last update {{LAST_UPDATE}}  monitoring {{TOTAL_SERVICES}} systems.
+                    </p>
+                    <div class="px-4 py-8 @container">
+                        <div class="flex overflow-hidden rounded-xl border border-white/10 bg-[#1C2333]">
+                            <table class="flex-1">
+                                <thead class="border-b border-b-white/10">
+                                    <tr class="bg-black/10">
+                                        <th class="table-col-1 px-4 py-3 text-left text-white w-2/6 text-sm font-medium leading-normal">Service</th>
+                                        <th class="table-col-2 px-4 py-3 text-left text-white w-1/6 text-sm font-medium leading-normal">Current Status</th>
+                                        <th class="table-col-3 px-4 py-3 text-left text-white w-1/6 text-sm font-medium leading-normal">Ping (ms)</th>
+                                        <th class="table-col-4 px-4 py-3 text-left text-white w-1/6 text-sm font-medium leading-normal">Uptime (%)</th>
+                                        <th class="table-col-5 px-4 py-3 text-left text-white w-1/6 text-sm font-medium leading-normal">History (30 days)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-white/10">
+                                    {{SERVICES_ROWS}}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Auto-refresh every 60 seconds
+    setTimeout(() => {
+        location.reload();
+    }, 60000);
+</script>
+</body>
+</html>

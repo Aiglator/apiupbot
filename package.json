@@ -1,0 +1,40 @@
+{
+  "name": "apiupbot",
+  "version": "1.0.6",
+  "description": "Smart uptime monitoring with Cap'n Proto compression and dark mode status dashboard",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "uptime",
+    "monitoring",
+    "capnproto",
+    "express",
+    "status-page",
+    "ai",
+    "apibooks"
+  ],
+  "author": "Rayan Chattaoui",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "index.js",
+    "utils/",
+    "template.html",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "capnp-ts": "^0.7.0",
+    "express": "^4.19.2",
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "supertest": "^7.1.4"
+  }
+}
